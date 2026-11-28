@@ -1,5 +1,5 @@
 {% set name = "gammapy" %}
-{% set version = "2.0.1" %}
+{% set version = "2.0.2" %}
 
 package:
   name: {{ name|lower }}
@@ -7,8 +7,8 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 0efde8d7ddf80a906edf46d53c0b604181623218412d438b64e1ca5f00f06f2c
-
+  sha256: 64c9c173b363a549fb85f8e7dd66176001d09212c6030b52f342cff1b959abc3
+  
 build:
   number: 0
   entry_points:
@@ -19,7 +19,7 @@ requirements:
   build:
     - python                                 # [build_platform != target_platform]
     - cross-python_{{ target_platform }}     # [build_platform != target_platform]
-    - numpy >=1.26,<2.2                      # [build_platform != target_platform]
+    - numpy >=2.0                            # [build_platform != target_platform]
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
   host:
@@ -28,19 +28,20 @@ requirements:
     - setuptools
     - pip !=22.1
     - cython
-    - numpy >=1.26,<2.2
+    - numpy >=2.0
     - extension-helpers
   run:
     - python
     - setuptools
-    - scipy >=1.13
-    - astropy-base >=6.0
-    - regions >=0.9
+    - numpy>=2.0
+    - scipy >=1.13,<1.18
+    - astropy-base >=6.1.5,<8.0
+    - regions >=0.9,!=0.12
     - click >=8.0
     - pyyaml >=5.3
     - pydantic >=2.8
     - iminuit >=2.26.0
-    - matplotlib-base >=3.8,<3.10
+    - matplotlib-base >=3.8
 
 test:
   imports:
