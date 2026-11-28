@@ -1,13 +1,13 @@
 {% set name = "gammapy" %}
-{% set version = "2.1" %}
+{% set version = "2.2" %}
 
 package:
   name: {{ name|lower }}
   version: "{{ version }}"
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 334833684de74d10e37184c0252de82ddee233fbb7be366a248fa7b4279c3590
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 16862c4c38aefc137d02628b0b1638a63c6ad7a2d8365ad38fd9a47ff2b1512a
 
 build:
   number: 0
