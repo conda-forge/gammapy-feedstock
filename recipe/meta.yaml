@@ -13,7 +13,9 @@ build:
   number: 0
   entry_points:
     - gammapy = gammapy.scripts.main:cli
-  script: {{ PYTHON }} -m pip install . --no-deps -vv
+  script:
+    - {{ PYTHON }} -c "import os; os.remove('gammapy/stats/fit_statistics_cython.c')"
+    - {{ PYTHON }} -m pip install . --no-deps -vv
 
 requirements:
   build:
